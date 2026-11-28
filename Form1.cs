@@ -31,8 +31,28 @@ namespace HomeLog
             v.BestFitColumns();
 
             btnYeni.Click += BtnYeni_Click;
+            btnSil.Click += BtnSil_Click;
         }
 
+        private void BtnSil_Click(object? sender, EventArgs e)
+        {
+            if (gridView1.GetFocusedRow() is not Cihaz secili)
+            {
+                XtraMessageBox.Show("Lütfen silinecek cihazı seçin.", "Uyarı",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var cevap = XtraMessageBox.Show(
+                $"'{secili.CihazAdi}' silinsin mi?\nBu cihazın bakım kayıtları da silinir.",
+                "Silme onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (cevap == DialogResult.Yes)
+            {
+                db.Cihazlar.Remove(secili);
+                db.SaveChanges();
+            }
+        }
         private void BtnYeni_Click(object? sender, EventArgs e)
         {
             var kategoriler = db.Kategoriler.ToList();
