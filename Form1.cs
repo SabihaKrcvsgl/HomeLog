@@ -32,6 +32,26 @@ namespace HomeLog
 
             btnYeni.Click += BtnYeni_Click;
             btnSil.Click += BtnSil_Click;
+            btnDuzenle.Click += BtnDuzenle_Click;
+        }
+
+        private void BtnDuzenle_Click(object? sender, EventArgs e)
+        {
+            if (gridView1.GetFocusedRow() is not Cihaz secili)
+            {
+                XtraMessageBox.Show("Lütfen düzenlenecek cihazı seçin.", "Uyarı",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var kategoriler = db.Kategoriler.ToList();
+            using var form = new CihazForm(kategoriler, secili);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                db.SaveChanges();
+                gridView1.RefreshData();
+            }
         }
 
         private void BtnSil_Click(object? sender, EventArgs e)

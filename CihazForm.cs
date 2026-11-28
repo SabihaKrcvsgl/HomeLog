@@ -5,11 +5,12 @@ namespace HomeLog
 {
     public partial class CihazForm : XtraForm
     {
-        public Cihaz Cihaz { get; private set; } = new();
+        public Cihaz Cihaz { get; private set; }
 
-        public CihazForm(List<Kategori> kategoriler)
+        public CihazForm(List<Kategori> kategoriler, Cihaz? duzenlenecek = null)
         {
             InitializeComponent();
+            Cihaz = duzenlenecek ?? new Cihaz();
 
             lkpKategori.Properties.DataSource = kategoriler;
             lkpKategori.Properties.DisplayMember = "KategoriAdi";
@@ -23,6 +24,18 @@ namespace HomeLog
             dtTarih.DateTime = DateTime.Today;
             spnGaranti.Properties.MinValue = 0;
             spnGaranti.Properties.MaxValue = 120;
+
+            if (duzenlenecek != null)
+            {
+                Text = "Cihaz Düzenle";
+                txtCihazAdi.Text = duzenlenecek.CihazAdi;
+                txtMarka.Text = duzenlenecek.Marka;
+                txtModel.Text = duzenlenecek.Model;
+                dtTarih.DateTime = duzenlenecek.SatinAlmaTarihi;
+                spnGaranti.Value = duzenlenecek.GarantiSuresiAy;
+                lkpKategori.EditValue = duzenlenecek.KategoriID;
+                memNotlar.Text = duzenlenecek.Notlar;
+            }
 
             btnKaydet.Click += BtnKaydet_Click;
             btnIptal.Click += (s, e) => DialogResult = DialogResult.Cancel;
