@@ -1,5 +1,6 @@
 ﻿using DevExpress.XtraEditors;
 using HomeLog.Data;
+using HomeLog.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace HomeLog
@@ -15,7 +16,6 @@ namespace HomeLog
             db.Cihazlar.Load();
             gridControl1.DataSource = db.Cihazlar.Local.ToBindingList();
 
-            
             var v = gridView1;
             v.Columns["CihazID"].Visible = false;
             v.Columns["KategoriID"].Visible = false;
@@ -30,6 +30,19 @@ namespace HomeLog
             v.OptionsBehavior.Editable = false;
             v.BestFitColumns();
 
+            btnYeni.Click += BtnYeni_Click;
+        }
+
+        private void BtnYeni_Click(object? sender, EventArgs e)
+        {
+            var kategoriler = db.Kategoriler.ToList();
+            using var form = new CihazForm(kategoriler);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                db.Cihazlar.Add(form.Cihaz);
+                db.SaveChanges();
+            }
         }
     }
 }
