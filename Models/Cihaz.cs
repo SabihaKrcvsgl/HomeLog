@@ -16,5 +16,6 @@
 
         public DateTime GarantiBitisTarihi => SatinAlmaTarihi.AddMonths(GarantiSuresiAy);
         public bool GarantiDevamEdiyor => GarantiBitisTarihi >= DateTime.Today;
+        public string KategoriAdi => Kategori?.KategoriAdi ?? "";
     }
 }

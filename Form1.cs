@@ -13,7 +13,7 @@ namespace HomeLog
         {
             InitializeComponent();
             db.Database.EnsureCreated();
-            db.Cihazlar.Load();
+            db.Cihazlar.Include(c => c.Kategori).Load();
             gridControl1.DataSource = db.Cihazlar.Local.ToBindingList();
 
             var v = gridView1;
@@ -26,8 +26,12 @@ namespace HomeLog
             v.Columns["GarantiSuresiAy"].Caption = "Garanti (Ay)";
             v.Columns["GarantiBitisTarihi"].Caption = "Garanti Bitiş";
             v.Columns["GarantiDevamEdiyor"].Caption = "Garanti Sürüyor mu?";
+            v.Columns["KategoriAdi"].Caption = "Kategori";
+            v.Columns["KategoriAdi"].VisibleIndex = 3;
 
             v.OptionsBehavior.Editable = false;
+            v.OptionsDetail.EnableMasterViewMode = false;
+            v.OptionsView.ColumnAutoWidth = false;
             v.BestFitColumns();
 
             btnYeni.Click += BtnYeni_Click;

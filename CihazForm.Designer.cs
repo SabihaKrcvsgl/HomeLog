@@ -41,7 +41,7 @@
             lkpKategori = new DevExpress.XtraEditors.LookUpEdit();
             lblKategori = new DevExpress.XtraEditors.LabelControl();
             memNotlar = new DevExpress.XtraEditors.MemoEdit();
-            this.lblNotlar = new DevExpress.XtraEditors.LabelControl();
+            lblNotlar = new DevExpress.XtraEditors.LabelControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnIptal = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)txtCihazAdi.Properties).BeginInit();
@@ -58,7 +58,7 @@
             // 
             lblCihazAdi.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblCihazAdi.Appearance.Options.UseForeColor = true;
-            lblCihazAdi.Location = new Point(133, 1);
+            lblCihazAdi.Location = new Point(133, 9);
             lblCihazAdi.Name = "lblCihazAdi";
             lblCihazAdi.Size = new Size(44, 13);
             lblCihazAdi.TabIndex = 0;
@@ -66,14 +66,14 @@
             // 
             // txtCihazAdi
             // 
-            txtCihazAdi.Location = new Point(198, -6);
+            txtCihazAdi.Location = new Point(198, 2);
             txtCihazAdi.Name = "txtCihazAdi";
             txtCihazAdi.Size = new Size(94, 28);
             txtCihazAdi.TabIndex = 1;
             // 
             // txtMarka
             // 
-            txtMarka.Location = new Point(198, 28);
+            txtMarka.Location = new Point(198, 36);
             txtMarka.Name = "txtMarka";
             txtMarka.Size = new Size(94, 28);
             txtMarka.TabIndex = 3;
@@ -82,7 +82,7 @@
             // 
             lblMarka.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblMarka.Appearance.Options.UseForeColor = true;
-            lblMarka.Location = new Point(133, 35);
+            lblMarka.Location = new Point(133, 43);
             lblMarka.Name = "lblMarka";
             lblMarka.Size = new Size(29, 13);
             lblMarka.TabIndex = 2;
@@ -90,7 +90,7 @@
             // 
             // txtModel
             // 
-            txtModel.Location = new Point(198, 62);
+            txtModel.Location = new Point(198, 70);
             txtModel.Name = "txtModel";
             txtModel.Size = new Size(94, 28);
             txtModel.TabIndex = 5;
@@ -99,7 +99,7 @@
             // 
             lblModel.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblModel.Appearance.Options.UseForeColor = true;
-            lblModel.Location = new Point(133, 69);
+            lblModel.Location = new Point(133, 77);
             lblModel.Name = "lblModel";
             lblModel.Size = new Size(28, 13);
             lblModel.TabIndex = 4;
@@ -108,7 +108,7 @@
             // dtTarih
             // 
             dtTarih.EditValue = null;
-            dtTarih.Location = new Point(198, 96);
+            dtTarih.Location = new Point(198, 104);
             dtTarih.Name = "dtTarih";
             dtTarih.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             dtTarih.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
@@ -119,7 +119,7 @@
             // 
             lblTarih.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblTarih.Appearance.Options.UseForeColor = true;
-            lblTarih.Location = new Point(98, 103);
+            lblTarih.Location = new Point(98, 111);
             lblTarih.Name = "lblTarih";
             lblTarih.Size = new Size(79, 13);
             lblTarih.TabIndex = 7;
@@ -128,7 +128,7 @@
             // spnGaranti
             // 
             spnGaranti.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            spnGaranti.Location = new Point(198, 132);
+            spnGaranti.Location = new Point(198, 140);
             spnGaranti.Name = "spnGaranti";
             spnGaranti.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             spnGaranti.Size = new Size(100, 28);
@@ -138,7 +138,7 @@
             // 
             lblGaranti.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblGaranti.Appearance.Options.UseForeColor = true;
-            lblGaranti.Location = new Point(103, 139);
+            lblGaranti.Location = new Point(103, 147);
             lblGaranti.Name = "lblGaranti";
             lblGaranti.Size = new Size(59, 13);
             lblGaranti.TabIndex = 9;
@@ -146,7 +146,7 @@
             // 
             // lkpKategori
             // 
-            lkpKategori.Location = new Point(198, 166);
+            lkpKategori.Location = new Point(198, 174);
             lkpKategori.Name = "lkpKategori";
             lkpKategori.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             lkpKategori.Size = new Size(100, 28);
@@ -156,7 +156,7 @@
             // 
             lblKategori.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
             lblKategori.Appearance.Options.UseForeColor = true;
-            lblKategori.Location = new Point(103, 173);
+            lblKategori.Location = new Point(103, 181);
             lblKategori.Name = "lblKategori";
             lblKategori.Size = new Size(40, 13);
             lblKategori.TabIndex = 11;
@@ -164,24 +164,24 @@
             // 
             // memNotlar
             // 
-            memNotlar.Location = new Point(183, 200);
+            memNotlar.Location = new Point(183, 208);
             memNotlar.Name = "memNotlar";
             memNotlar.Size = new Size(165, 82);
             memNotlar.TabIndex = 12;
             // 
             // lblNotlar
             // 
-            this.lblNotlar.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
-            this.lblNotlar.Appearance.Options.UseForeColor = true;
-            this.lblNotlar.Location = new Point(114, 237);
-            this.lblNotlar.Name = "lblNotlar";
-            this.lblNotlar.Size = new Size(29, 13);
-            this.lblNotlar.TabIndex = 13;
-            this.lblNotlar.Text = "Notlar";
+            lblNotlar.Appearance.ForeColor = Color.FromArgb(36, 36, 36);
+            lblNotlar.Appearance.Options.UseForeColor = true;
+            lblNotlar.Location = new Point(114, 245);
+            lblNotlar.Name = "lblNotlar";
+            lblNotlar.Size = new Size(29, 13);
+            lblNotlar.TabIndex = 13;
+            lblNotlar.Text = "Notlar";
             // 
             // btnKaydet
             // 
-            btnKaydet.Location = new Point(223, 288);
+            btnKaydet.Location = new Point(223, 296);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(75, 23);
             btnKaydet.TabIndex = 14;
@@ -189,7 +189,7 @@
             // 
             // btnIptal
             // 
-            btnIptal.Location = new Point(223, 317);
+            btnIptal.Location = new Point(223, 325);
             btnIptal.Name = "btnIptal";
             btnIptal.Size = new Size(75, 23);
             btnIptal.TabIndex = 15;
@@ -199,10 +199,10 @@
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 448);
+            ClientSize = new Size(800, 446);
             Controls.Add(btnIptal);
             Controls.Add(btnKaydet);
-            Controls.Add(this.lblNotlar);
+            Controls.Add(lblNotlar);
             Controls.Add(memNotlar);
             Controls.Add(lblKategori);
             Controls.Add(lkpKategori);
