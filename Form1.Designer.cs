@@ -32,9 +32,10 @@
             gridControl1 = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            btnBakim = new DevExpress.XtraEditors.SimpleButton();
+            btnSil = new DevExpress.XtraEditors.SimpleButton();
+            btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
             btnYeni = new DevExpress.XtraEditors.SimpleButton();
-            this.btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
-            this.btnSil = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
@@ -60,14 +61,39 @@
             // 
             // panelControl1
             // 
-            panelControl1.Controls.Add(this.btnSil);
-            panelControl1.Controls.Add(this.btnDuzenle);
+            panelControl1.Controls.Add(btnBakim);
+            panelControl1.Controls.Add(btnSil);
+            panelControl1.Controls.Add(btnDuzenle);
             panelControl1.Controls.Add(btnYeni);
             panelControl1.Dock = DockStyle.Top;
             panelControl1.Location = new Point(0, 0);
             panelControl1.Name = "panelControl1";
             panelControl1.Size = new Size(800, 26);
             panelControl1.TabIndex = 1;
+            // 
+            // btnBakim
+            // 
+            btnBakim.Location = new Point(380, 3);
+            btnBakim.Name = "btnBakim";
+            btnBakim.Size = new Size(75, 23);
+            btnBakim.TabIndex = 3;
+            btnBakim.Text = "Bakım Kayıtları";
+            // 
+            // btnSil
+            // 
+            btnSil.Location = new Point(299, 3);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(75, 23);
+            btnSil.TabIndex = 2;
+            btnSil.Text = "Sil";
+            // 
+            // btnDuzenle
+            // 
+            btnDuzenle.Location = new Point(218, 3);
+            btnDuzenle.Name = "btnDuzenle";
+            btnDuzenle.Size = new Size(75, 23);
+            btnDuzenle.TabIndex = 1;
+            btnDuzenle.Text = "Düzenle";
             // 
             // btnYeni
             // 
@@ -76,22 +102,6 @@
             btnYeni.Size = new Size(75, 23);
             btnYeni.TabIndex = 0;
             btnYeni.Text = "Yeni Cihaz";
-            // 
-            // btnDuzenle
-            // 
-            this.btnDuzenle.Location = new Point(218, 3);
-            this.btnDuzenle.Name = "btnDuzenle";
-            this.btnDuzenle.Size = new Size(75, 23);
-            this.btnDuzenle.TabIndex = 1;
-            this.btnDuzenle.Text = "Düzenle";
-            // 
-            // btnSil
-            // 
-            this.btnSil.Location = new Point(299, 3);
-            this.btnSil.Name = "btnSil";
-            this.btnSil.Size = new Size(75, 23);
-            this.btnSil.TabIndex = 2;
-            this.btnSil.Text = "Sil";
             // 
             // Form1
             // 
@@ -117,5 +127,6 @@
         private DevExpress.XtraEditors.SimpleButton btnSil;
         private DevExpress.XtraEditors.SimpleButton btnDuzenle;
         private DevExpress.XtraEditors.SimpleButton btnYeni;
+        private DevExpress.XtraEditors.SimpleButton btnBakim;
     }
 }

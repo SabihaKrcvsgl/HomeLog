@@ -37,6 +37,7 @@ namespace HomeLog
             btnYeni.Click += BtnYeni_Click;
             btnSil.Click += BtnSil_Click;
             btnDuzenle.Click += BtnDuzenle_Click;
+            btnBakim.Click += BtnBakim_Click;
         }
 
         private void BtnDuzenle_Click(object? sender, EventArgs e)
@@ -88,5 +89,17 @@ namespace HomeLog
                 db.SaveChanges();
             }
         }
+
+        private void BtnBakim_Click(object? sender, EventArgs e)
+        {
+            if (gridView1.GetFocusedRow() is not Cihaz secili)
+            {
+                XtraMessageBox.Show("Lütfen bakım kayıtları görülecek cihazı seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using var form = new BakimForm(db, secili);
+            form.ShowDialog();
+        }
+
     }
 }
