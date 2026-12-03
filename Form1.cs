@@ -25,21 +25,46 @@ namespace HomeLog
             v.Columns["SatinAlmaTarihi"].Caption = "Satın Alma";
             v.Columns["GarantiSuresiAy"].Caption = "Garanti (Ay)";
             v.Columns["GarantiBitisTarihi"].Caption = "Garanti Bitiş";
-            v.Columns["GarantiDevamEdiyor"].Caption = "Garanti Sürüyor mu?";
+            v.Columns["GarantiDevamEdiyor"].Visible = false;
+            v.Columns["GarantiDurumu"].Caption = "Garanti Durumu";
+
             v.Columns["KategoriAdi"].Caption = "Kategori";
             v.Columns["KategoriAdi"].VisibleIndex = 3;
 
             v.OptionsBehavior.Editable = false;
             v.OptionsDetail.EnableMasterViewMode = false;
-            v.OptionsView.ColumnAutoWidth = false;
-            v.BestFitColumns();
+            v.OptionsView.ColumnAutoWidth = true;
 
             btnYeni.Click += BtnYeni_Click;
             btnSil.Click += BtnSil_Click;
             btnDuzenle.Click += BtnDuzenle_Click;
             btnBakim.Click += BtnBakim_Click;
+            gridView1.RowStyle += GridView1_RowStyle;
+            panelControl1.Resize += (s, e) => ButonlariOrtala();
+            ButonlariOrtala();
+
         }
 
+
+        private void GridView1_RowStyle(object? sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
+        {
+            if (e.RowHandle < 0) return;
+            if (gridView1.GetRow(e.RowHandle) is not Cihaz c) return;
+
+            var kalanGun = (c.GarantiBitisTarihi - DateTime.Today).TotalDays;
+            if (kalanGun < 0)
+            {
+                e.Appearance.BackColor = Color.FromArgb(255, 205, 210);
+                e.Appearance.ForeColor = Color.FromArgb(120, 0, 0);
+                e.HighPriority = true;
+            }
+            else if (kalanGun <= 90)
+            {
+                e.Appearance.BackColor = Color.FromArgb(255, 243, 205);
+                e.Appearance.ForeColor = Color.FromArgb(110, 80, 0);
+                e.HighPriority = true;
+            }
+        }
         private void BtnDuzenle_Click(object? sender, EventArgs e)
         {
             if (gridView1.GetFocusedRow() is not Cihaz secili)
@@ -94,12 +119,29 @@ namespace HomeLog
         {
             if (gridView1.GetFocusedRow() is not Cihaz secili)
             {
-                XtraMessageBox.Show("Lütfen bakım kayıtları görülecek cihazı seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                XtraMessageBox.Show("Lütfen bakım kayıtları görülecek cihazı seçin.", "Uyarı",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             using var form = new BakimForm(db, secili);
             form.ShowDialog();
         }
 
+        private void ButonlariOrtala()
+        {
+            var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim };
+            int aralik = 10;
+            foreach (var b in butonlar) b.Width = 110;
+
+            int toplam = butonlar.Length * 110 + aralik * (butonlar.Length - 1);
+            int x = (panelControl1.ClientSize.Width - toplam) / 2;
+            foreach (var b in butonlar)
+            {
+                b.Left = x;
+                b.Top = (panelControl1.ClientSize.Height - b.Height) / 2;
+                x += b.Width + aralik;
+            }
+        }
     }
 }
