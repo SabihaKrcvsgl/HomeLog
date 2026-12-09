@@ -1,6 +1,7 @@
 ﻿using DevExpress.XtraEditors;
 using HomeLog.Data;
 using HomeLog.Models;
+using HomeLog.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace HomeLog
@@ -42,9 +43,9 @@ namespace HomeLog
             gridView1.RowStyle += GridView1_RowStyle;
             panelControl1.Resize += (s, e) => ButonlariOrtala();
             ButonlariOrtala();
-
+            OzetStiliniAyarla();
+            OzetGuncelle();
         }
-
 
         private void GridView1_RowStyle(object? sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e)
         {
@@ -64,7 +65,27 @@ namespace HomeLog
                 e.Appearance.ForeColor = Color.FromArgb(110, 80, 0);
                 e.HighPriority = true;
             }
+            else
+            {
+                e.Appearance.BackColor = Color.FromArgb(220, 245, 225);
+                e.Appearance.ForeColor = Color.FromArgb(20, 90, 40);
+                e.HighPriority = true;
+            }
         }
+
+        private void BtnYeni_Click(object? sender, EventArgs e)
+        {
+            var kategoriler = db.Kategoriler.ToList();
+            using var form = new CihazForm(kategoriler);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                db.Cihazlar.Add(form.Cihaz);
+                db.SaveChanges();
+                OzetGuncelle();
+            }
+        }
+
         private void BtnDuzenle_Click(object? sender, EventArgs e)
         {
             if (gridView1.GetFocusedRow() is not Cihaz secili)
@@ -81,6 +102,7 @@ namespace HomeLog
             {
                 db.SaveChanges();
                 gridView1.RefreshData();
+                OzetGuncelle();
             }
         }
 
@@ -101,17 +123,7 @@ namespace HomeLog
             {
                 db.Cihazlar.Remove(secili);
                 db.SaveChanges();
-            }
-        }
-        private void BtnYeni_Click(object? sender, EventArgs e)
-        {
-            var kategoriler = db.Kategoriler.ToList();
-            using var form = new CihazForm(kategoriler);
-
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-                db.Cihazlar.Add(form.Cihaz);
-                db.SaveChanges();
+                OzetGuncelle();
             }
         }
 
@@ -130,11 +142,12 @@ namespace HomeLog
 
         private void ButonlariOrtala()
         {
-            var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim };
+            var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza };
+            int genislik = 120;
             int aralik = 10;
-            foreach (var b in butonlar) b.Width = 110;
+            foreach (var b in butonlar) b.Width = genislik;
 
-            int toplam = butonlar.Length * 110 + aralik * (butonlar.Length - 1);
+            int toplam = butonlar.Length * genislik + aralik * (butonlar.Length - 1);
             int x = (panelControl1.ClientSize.Width - toplam) / 2;
             foreach (var b in butonlar)
             {
@@ -142,6 +155,54 @@ namespace HomeLog
                 b.Top = (panelControl1.ClientSize.Height - b.Height) / 2;
                 x += b.Width + aralik;
             }
+        
+        }
+
+        private void OzetGuncelle()
+        {
+            var liste = db.Cihazlar.Local;
+            int toplam = liste.Count;
+            int biten = liste.Count(c => c.GarantiBitisTarihi < DateTime.Today);
+            int yakin = liste.Count(c => c.GarantiBitisTarihi >= DateTime.Today
+                                      && (c.GarantiBitisTarihi - DateTime.Today).TotalDays <= 90);
+
+            lblOzet.Text = $"Toplam {toplam} cihaz   •   {biten} garantisi bitti   •   {yakin} garantisi yakında bitiyor";
+        }
+
+        private void OzetStiliniAyarla()
+        {
+            lblOzet.AutoSizeMode = LabelAutoSizeMode.None;
+            lblOzet.Dock = DockStyle.Bottom;
+            lblOzet.Height = 40;
+
+            lblOzet.Appearance.BackColor = Color.FromArgb(227, 242, 253);
+            lblOzet.Appearance.ForeColor = Color.FromArgb(55, 55, 55);
+            lblOzet.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblOzet.Appearance.Options.UseBackColor = true;
+            lblOzet.Appearance.Options.UseForeColor = true;
+            lblOzet.Appearance.Options.UseFont = true;
+
+            lblOzet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblOzet.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+        }
+
+        private void gridControl1_Click(object sender, EventArgs e)
+        {
+           
+        }
+
+        private void btnAriza_Click(object sender, EventArgs e)
+        {
+            if (gridView1.GetFocusedRow() is not Cihaz secili)
+            {
+                XtraMessageBox.Show("Lütfen arıza danışmanı için bir cihaz seçin.", "Uyarı",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            IArizaServisi servis = new YerelArizaServisi();
+            using var form = new ArizaForm(secili, servis);
+            form.ShowDialog();
         }
     }
 }
