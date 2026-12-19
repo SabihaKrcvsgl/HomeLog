@@ -8,7 +8,7 @@ namespace HomeLog.Services
     public class GeminiArizaServisi : IArizaServisi
     {
         private const string Model = "gemini-3.5-flash";
-        private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(30) };
+        private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(90) };
 
         private readonly string anahtar;
         private readonly IArizaServisi yedek;
@@ -28,9 +28,9 @@ namespace HomeLog.Services
                     $"Cihaz: {cihaz.CihazAdi} (Kategori: {cihaz.KategoriAdi}). " +
                     $"Garanti durumu: {cihaz.GarantiDurumu}. " +
                     $"Kullanıcının anlattığı sorun: {sorun}. " +
-                    "Türkçe, kısa (en fazla 6 madde), basit ve güvenli öneriler ver. " +
-                    "Elektrik, gaz veya cihazı açmayı gerektiren işlerde yetkili servise yönlendir. " +
-                    "Biçimlendirme işareti kullanma, düz metin yaz.";
+                  "Türkçe, en fazla 5 madde yaz. Her madde kısa olsun (en fazla 2 cümle), yeni bir satırda ve 1) 2) 3) şeklinde numaralı olsun. " +
+                  "Elektrik, gaz veya cihazı açmayı gerektiren işlerde yetkili servise yönlendir. " +
+                  "Yıldız veya diyez gibi biçimlendirme işaretleri kullanma, düz metin yaz.";
 
                 var govde = new { contents = new[] { new { parts = new[] { new { text = istek } } } } };
 
@@ -56,12 +56,12 @@ namespace HomeLog.Services
                 if (string.IsNullOrWhiteSpace(metin))
                     throw new Exception("Boş yanıt geldi");
 
-                return metin.Trim();
+                return metin.Trim().Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 string yerel = await yedek.OneriAlAsync(cihaz, sorun);
-                return "(Yapay zekâya ulaşılamadı, yerel öneri gösteriliyor)\n\n" + yerel;
+                return $"(Yapay zekâya ulaşılamadı: {ex.Message})" + Environment.NewLine + Environment.NewLine + yerel;
             }
         }
     }

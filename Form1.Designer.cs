@@ -52,7 +52,7 @@
             gridControl1.Location = new Point(0, 26);
             gridControl1.MainView = gridView1;
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(800, 404);
+            gridControl1.Size = new Size(800, 396);
             gridControl1.TabIndex = 0;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             gridControl1.Click += gridControl1_Click;
@@ -119,7 +119,7 @@
             // lblOzet
             // 
             lblOzet.Dock = DockStyle.Bottom;
-            lblOzet.Location = new Point(0, 417);
+            lblOzet.Location = new Point(0, 409);
             lblOzet.Name = "lblOzet";
             lblOzet.Size = new Size(23, 13);
             lblOzet.TabIndex = 4;
@@ -129,7 +129,7 @@
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 430);
+            ClientSize = new Size(800, 422);
             Controls.Add(lblOzet);
             Controls.Add(gridControl1);
             Controls.Add(panelControl1);

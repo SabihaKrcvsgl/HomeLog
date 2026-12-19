@@ -39,7 +39,7 @@
             // 
             // lblBaslik
             // 
-            lblBaslik.Location = new Point(232, 12);
+            lblBaslik.Location = new Point(252, 10);
             lblBaslik.Name = "lblBaslik";
             lblBaslik.Size = new Size(92, 13);
             lblBaslik.TabIndex = 0;
@@ -48,15 +48,15 @@
             // 
             // btnOneriAl
             // 
-            btnOneriAl.Location = new Point(249, 139);
+            btnOneriAl.Location = new Point(263, 123);
             btnOneriAl.Name = "btnOneriAl";
-            btnOneriAl.Size = new Size(75, 23);
+            btnOneriAl.Size = new Size(64, 20);
             btnOneriAl.TabIndex = 2;
             btnOneriAl.Text = "Öneri Al";
             // 
             // lblSonuc
             // 
-            lblSonuc.Location = new Point(274, 191);
+            lblSonuc.Location = new Point(285, 166);
             lblSonuc.Name = "lblSonuc";
             lblSonuc.Size = new Size(26, 13);
             lblSonuc.TabIndex = 3;
@@ -65,23 +65,23 @@
             // 
             // memSorun
             // 
-            memSorun.Location = new Point(197, 31);
+            memSorun.Location = new Point(194, 29);
             memSorun.Name = "memSorun";
-            memSorun.Size = new Size(186, 102);
+            memSorun.Size = new Size(233, 88);
             memSorun.TabIndex = 4;
             // 
             // memOneri
             // 
-            memOneri.Location = new Point(197, 210);
+            memOneri.Location = new Point(121, 185);
             memOneri.Name = "memOneri";
-            memOneri.Size = new Size(186, 111);
+            memOneri.Size = new Size(353, 160);
             memOneri.TabIndex = 5;
             // 
             // ArizaForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(686, 390);
             Controls.Add(memOneri);
             Controls.Add(memSorun);
             Controls.Add(lblSonuc);
