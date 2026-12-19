@@ -199,8 +199,11 @@ namespace HomeLog
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            IArizaServisi servis = new YerelArizaServisi();
+            IArizaServisi yerel = new YerelArizaServisi();
+            string? anahtar = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+            IArizaServisi servis = string.IsNullOrWhiteSpace(anahtar)
+                ? yerel
+                : new GeminiArizaServisi(anahtar, yerel);
             using var form = new ArizaForm(secili, servis);
             form.ShowDialog();
         }
