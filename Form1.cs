@@ -23,10 +23,12 @@ namespace HomeLog
 
             StartPosition = FormStartPosition.CenterScreen;
             Size = new Size(1150, 650);
+
             panelControl1.Controls.Add(btnPdf);
             btnPdf.Click += BtnPdf_Click;
-
-            db.Database.EnsureCreated();
+            ButonStiliVer();
+            BaslikEkle();
+            WindowState = FormWindowState.Maximized;
             db.Database.EnsureCreated();
             db.Cihazlar.Include(c => c.Kategori).Load();
             gridControl1.DataSource = db.Cihazlar.Local.ToBindingList();
@@ -157,7 +159,7 @@ namespace HomeLog
         private void ButonlariOrtala()
         {
             var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza, btnPdf };
-            int genislik = 120;
+            int genislik = 160;
             int aralik = 10;
             foreach (var b in butonlar) b.Width = genislik;
 
@@ -198,6 +200,49 @@ namespace HomeLog
 
             lblOzet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             lblOzet.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+        }
+        private void BaslikEkle()
+        {
+            var baslik = new PanelControl
+            {
+                Dock = DockStyle.Top,
+                Height = 70,
+                BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+            };
+            baslik.Appearance.BackColor = Color.FromArgb(140, 29, 64);
+            baslik.Appearance.Options.UseBackColor = true;
+
+            var yazi = new LabelControl
+            {
+                Text = "HomeLog  |  Ev Eşyası ve Cihaz Takip Sistemi",
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Dock = DockStyle.Fill,
+                Padding = new Padding(24, 0, 0, 0)
+            };
+            yazi.Appearance.ForeColor = Color.White;
+            yazi.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            yazi.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+
+            baslik.Controls.Add(yazi);
+            Controls.Add(baslik);
+            baslik.SendToBack();
+        }
+
+        private void ButonStiliVer()
+        {
+            var bordo = Color.FromArgb(140, 29, 64);
+            foreach (var b in new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza, btnPdf })
+            {
+                b.LookAndFeel.UseDefaultLookAndFeel = false;
+                b.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+                b.Appearance.BackColor = bordo;
+                b.Appearance.ForeColor = Color.White;
+                b.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                b.Appearance.Options.UseBackColor = true;
+                b.Appearance.Options.UseForeColor = true;
+                b.Appearance.Options.UseFont = true;
+                b.Cursor = Cursors.Hand;
+            }
         }
         private void BtnPdf_Click(object? sender, EventArgs e)
         {
