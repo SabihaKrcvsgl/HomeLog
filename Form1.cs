@@ -9,10 +9,24 @@ namespace HomeLog
     public partial class Form1 : XtraForm
     {
         private readonly HomeLogContext db = new();
+        private readonly SimpleButton btnPdf = new() { Text = "PDF'e Aktar" };
 
         public Form1()
         {
             InitializeComponent();
+            gridView1.OptionsView.ShowGroupPanel = false;
+            gridView1.OptionsView.ColumnAutoWidth = true;
+            gridView1.OptionsBehavior.Editable = false;
+            gridView1.RowHeight = 32;
+            gridView1.Appearance.HeaderPanel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            gridView1.Appearance.Row.Font = new Font("Segoe UI", 10F);
+
+            StartPosition = FormStartPosition.CenterScreen;
+            Size = new Size(1150, 650);
+            panelControl1.Controls.Add(btnPdf);
+            btnPdf.Click += BtnPdf_Click;
+
+            db.Database.EnsureCreated();
             db.Database.EnsureCreated();
             db.Cihazlar.Include(c => c.Kategori).Load();
             gridControl1.DataSource = db.Cihazlar.Local.ToBindingList();
@@ -142,7 +156,7 @@ namespace HomeLog
 
         private void ButonlariOrtala()
         {
-            var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza };
+            var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza, btnPdf };
             int genislik = 120;
             int aralik = 10;
             foreach (var b in butonlar) b.Width = genislik;
@@ -185,7 +199,23 @@ namespace HomeLog
             lblOzet.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             lblOzet.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
         }
+        private void BtnPdf_Click(object? sender, EventArgs e)
+        {
+            using var dialog = new SaveFileDialog
+            {
+                Filter = "PDF dosyası (*.pdf)|*.pdf",
+                FileName = $"HomeLog_Cihaz_Listesi_{DateTime.Today:yyyy-MM-dd}.pdf"
+            };
+            if (dialog.ShowDialog() != DialogResult.OK) return;
 
+            gridControl1.ExportToPdf(dialog.FileName);
+
+            var cevap = XtraMessageBox.Show("PDF oluşturuldu. Açmak ister misiniz?", "PDF",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (cevap == DialogResult.Yes)
+                System.Diagnostics.Process.Start(
+                    new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true });
+        }
         private void gridControl1_Click(object sender, EventArgs e)
         {
            

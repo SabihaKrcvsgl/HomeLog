@@ -33,7 +33,8 @@ namespace HomeLog
             memOneri.Text = "Öneri hazırlanıyor...";
             try
             {
-                memOneri.Text = await servis.OneriAlAsync(cihaz, memSorun.Text.Trim());
+                string oneri = await servis.OneriAlAsync(cihaz, memSorun.Text.Trim());
+                memOneri.Text = oneri.Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
             }
             catch (Exception ex)
             {
