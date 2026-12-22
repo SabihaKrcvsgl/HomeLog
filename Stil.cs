@@ -11,6 +11,7 @@ public static class Stil
         ButonlariBoya(form);
         TablolariDuzenle(form);
         BaslikEkle(form, baslikMetni);
+        form.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
     }
     private static void TablolariDuzenle(Control kap)
     {

@@ -14,6 +14,7 @@ namespace HomeLog
         public Form1()
         {
             InitializeComponent();
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
             gridView1.OptionsView.ShowGroupPanel = false;
             gridView1.OptionsView.ColumnAutoWidth = true;
             gridView1.OptionsBehavior.Editable = false;
