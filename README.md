@@ -77,8 +77,7 @@ HomeLog/
 - **Olaylar, asenkron programlama, hata yönetimi:** `async/await`, `try/catch`
 
 ## Rapor
-
-Proje raporu depodaki `docs` klasöründe yer alır.
+Proje raporu depoda ana klasörde yer alır: `HomeLog_Rapor.docx`. Hazır kurulum paketi (`HomeLog_Setup.exe`) sağ taraftaki **Releases** bölümünden indirilebilir.
 
 ## Geliştirici
 
