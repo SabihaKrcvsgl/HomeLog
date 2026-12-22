@@ -12,6 +12,7 @@ namespace HomeLog
         public ArizaForm(Cihaz cihaz, IArizaServisi servis)
         {
             InitializeComponent();
+            Stil.Uygula(this, "🤖  Arıza Danışmanı");
             this.cihaz = cihaz;
             this.servis = servis;
             Text = $"Arıza Danışmanı - {cihaz.CihazAdi}";

@@ -10,6 +10,7 @@ namespace HomeLog
         public CihazForm(List<Kategori> kategoriler, Cihaz? duzenlenecek = null)
         {
             InitializeComponent();
+            Stil.Uygula(this, "Cihaz Bilgileri");
             Cihaz = duzenlenecek ?? new Cihaz();
 
             lkpKategori.Properties.DataSource = kategoriler;

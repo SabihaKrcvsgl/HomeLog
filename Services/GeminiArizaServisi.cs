@@ -61,7 +61,7 @@ namespace HomeLog.Services
             catch (Exception ex)
             {
                 string yerel = await yedek.OneriAlAsync(cihaz, sorun);
-                return $"(Yapay zekâya ulaşılamadı: {ex.Message})" + Environment.NewLine + Environment.NewLine + yerel;
+                return "(Yapay zekâ şu an yanıt veremiyor, yerel öneri gösteriliyor.)" + Environment.NewLine + Environment.NewLine + yerel;
             }
         }
     }

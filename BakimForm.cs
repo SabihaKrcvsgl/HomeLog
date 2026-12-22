@@ -15,6 +15,7 @@ namespace HomeLog
         public BakimForm(HomeLogContext db, Cihaz cihaz)
         {
             InitializeComponent();
+            Stil.Uygula(this, "Bakım Kayıtları");
             this.db = db;
             this.cihaz = cihaz;
             Text = $"Bakım Kayıtları - {cihaz.CihazAdi}";

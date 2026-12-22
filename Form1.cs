@@ -27,6 +27,7 @@ namespace HomeLog
             panelControl1.Controls.Add(btnPdf);
             btnPdf.Click += BtnPdf_Click;
             ButonStiliVer();
+            btnAriza.Text = "🤖  Arıza Danışmanı";
             BaslikEkle();
             WindowState = FormWindowState.Maximized;
             db.Database.EnsureCreated();
@@ -159,7 +160,7 @@ namespace HomeLog
         private void ButonlariOrtala()
         {
             var butonlar = new[] { btnYeni, btnDuzenle, btnSil, btnBakim, btnAriza, btnPdf };
-            int genislik = 160;
+            int genislik = 190;
             int aralik = 10;
             foreach (var b in butonlar) b.Width = genislik;
 
